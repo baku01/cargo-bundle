@@ -405,7 +405,7 @@ impl Settings {
     }
 
     /// Returns an iterator over the icon files to be used for this bundle.
-    pub fn icon_files(&self) -> ResourcePaths {
+    pub fn icon_files(&self) -> ResourcePaths<'_> {
         match self.bundle_settings.icon {
             Some(ref paths) => ResourcePaths::new(paths.as_slice(), false),
             None => ResourcePaths::new(&[], false),
@@ -414,7 +414,7 @@ impl Settings {
 
     /// Returns an iterator over the resource files to be included in this
     /// bundle.
-    pub fn resource_files(&self) -> ResourcePaths {
+    pub fn resource_files(&self) -> ResourcePaths<'_> {
         match self.bundle_settings.resources {
             Some(ref paths) => ResourcePaths::new(paths.as_slice(), true),
             None => ResourcePaths::new(&[], true),
